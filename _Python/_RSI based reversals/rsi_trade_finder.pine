@@ -1,0 +1,47 @@
+//@version=5
+// RSI Trade Finder — Pine Script v5 port of fxRSI.py
+//
+// Ported: RSI(14), overbought/oversold lines at 70/30, and buy/sell
+// "prepare for reversal" circle markers (RSI < 25 / RSI > 75), plotted
+// on the RSI line itself — matches fxRSI.py's ax2.scatter() placement
+// (markers sit on the RSI axis, not the price chart).
+//
+// NOT ported:
+//   - fxRSI.py's 5-bar CENTERED price smoothing (`rolling(5, center=True)`)
+//     looks 2 bars into the future per point — fine for a static replot of
+//     history, but would repaint live in Pine. Also redundant here since
+//     TradingView already shows live price via candles. Ask if you want a
+//     separate causal (non-centered) smoothed-price overlay script instead.
+//   - The pair/timeframe/period picker UI — on TradingView that's just
+//     "which chart you have open", not something a script controls.
+//   - The 0.1 RSI linewidth from the matplotlib version (effectively
+//     invisible at that width) — rendered as a normal visible line here.
+//
+// Thresholds are exposed as inputs (fxRSI.py hardcoded them).
+
+indicator("RSI Trade Finder", overlay=false, precision=2)
+
+// ---- Inputs -----------------------------------------------------------
+rsiLength  = input.int(14, "RSI Length", minval=1)
+obLevel    = input.int(70, "Overbought Level")
+osLevel    = input.int(30, "Oversold Level")
+buyThresh  = input.int(25, "Buy Signal Threshold (RSI below)")
+sellThresh = input.int(75, "Sell Signal Threshold (RSI above)")
+
+// ---- RSI ----------------------------------------------------------------
+rsiValue = ta.rsi(close, rsiLength)
+
+plot(rsiValue, title="RSI", color=#7CEFF3, linewidth=2)
+hline(obLevel, "Overbought", color=#E22626, linestyle=hline.style_dashed)
+hline(osLevel, "Oversold",   color=#23F806, linestyle=hline.style_dashed)
+
+// ---- Buy / sell "prepare for reversal" signals ---------------------------
+buySignal  = rsiValue < buyThresh
+sellSignal = rsiValue > sellThresh
+
+plot(buySignal  ? rsiValue : na, title="Prepare for Buy Signal",  style=plot.style_circles, color=#00BB09, linewidth=3)
+plot(sellSignal ? rsiValue : na, title="Prepare for Sell Signal", style=plot.style_circles, color=#F30101, linewidth=3)
+
+// ---- Alerts (not in the original — TradingView-native addition) ---------
+alertcondition(buySignal,  title="RSI Oversold (Buy Zone)",   message="RSI on {{ticker}} ({{interval}}) dropped below the buy threshold.")
+alertcondition(sellSignal, title="RSI Overbought (Sell Zone)", message="RSI on {{ticker}} ({{interval}}) rose above the sell threshold.")
