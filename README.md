@@ -3,6 +3,19 @@
 A portfolio of code samples and reference projects spanning full-stack .NET/Angular
 development, Python, and AI/cloud architecture.
 
+## Related repos
+
+Newer work, demonstrating AI-assisted development, lives as standalone repos rather
+than as folders here:
+
+- **[FXDashboard_Demo](https://github.com/rgekhman/FXDashboard_Demo)** — Angular /
+  ASP.NET Core Web API / WPF code samples from FXDashboard, a forex zone-based
+  OANDA trading dashboard
+- **[ACHRDC_Cloud_Pipeline_Demo](https://github.com/rgekhman/ACHRDC_Cloud_Pipeline_Demo)** —
+  an Azure-native reference architecture for a modern ACH/RDC transaction processing
+  pipeline (architecture docs, diagram, and Bicep infra stub), designed to replace a
+  legacy system handling up to 20M transactions/day
+
 ## In this repo
 
 - **`_Hybrids_CSharp_Python/`** — projects pairing a C# front end with a Python backend:
@@ -19,15 +32,3 @@ development, Python, and AI/cloud architecture.
     against RSI to spot consolidation zones and trend reversals across 27 currency pairs
   - `Interview_Solutions` — coding-interview solutions (Amazon, Exiger, FLYR)
   - `Galvanize (edu)` — coursework from Galvanize's data science program
-
-## Related repos
-
-Some projects live as their own standalone demo repos rather than as folders here:
-
-- **[FXDashboard_Demo](https://github.com/rgekhman/FXDashboard_Demo)** — Angular /
-  ASP.NET Core Web API / WPF code samples from FXDashboard, a forex zone-based
-  OANDA trading dashboard
-- **[ACHRDC_Cloud_Pipeline_Demo](https://github.com/rgekhman/ACHRDC_Cloud_Pipeline_Demo)** —
-  an Azure-native reference architecture for a modern ACH/RDC transaction processing
-  pipeline (architecture docs, diagram, and Bicep infra stub), designed to replace a
-  legacy system handling up to 20M transactions/day
