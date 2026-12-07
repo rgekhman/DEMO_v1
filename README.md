@@ -15,6 +15,9 @@ than as folders here:
   an Azure-native reference architecture for a modern ACH/RDC transaction processing
   pipeline (architecture docs, diagram, and Bicep infra stub), designed to replace a
   legacy system handling up to 20M transactions/day
+- **[PMGAME_Demo](https://github.com/rgekhman/PMGAME_DEMO)** — an AI-graded PM
+  scenario trainer: a FastAPI app that quizzes a 224-question PMP-style scenario
+  bank and scores open-ended responses via Azure OpenAI
 
 ## In this repo
 
